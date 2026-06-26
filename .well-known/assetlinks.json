@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.mi_casa",
+    "sha256_cert_fingerprints": [
+      "F9:BA:C8:9A:89:1C:5B:24:38:0E:93:11:A3:0A:ED:5E:27:D2:CA:E1:23:C2:DF:88:70:6A:53:F5:15:42:16:D3"
+    ]
+  }
+}]
