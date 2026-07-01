@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi Casa &mdash; Receta compartida</title>
+  <title>Mi Casa</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -44,19 +44,35 @@
 </head>
 <body>
   <div class="card">
-    <span class="ico">&#127859;</span>
-    <h1>&#161;Te llega una receta!</h1>
-    <p class="sub">Alguien quiere compartir una receta contigo desde <strong>Mi Casa</strong> &#127968;</p>
+    <span class="ico" id="ico">&#127968;</span>
+    <h1 id="title">Mi Casa</h1>
+    <p class="sub" id="subtitle"></p>
     <a id="openBtn" class="btn" href="#">&#127968; Abrir en Mi Casa</a>
     <p class="note">Necesitas tener la app instalada en tu m&oacute;vil</p>
     <p id="noData" class="note" style="color:#e07b39;margin-top:12px">Enlace no v&aacute;lido.</p>
   </div>
   <script>
-    var data = new URLSearchParams(window.location.search).get('data');
+    var params = new URLSearchParams(window.location.search);
+    var data = params.get('data');
+    var join = params.get('join');
+    var name = params.get('name');
+
     if (data) {
+      document.getElementById('ico').textContent = '🍽️';
+      document.getElementById('title').textContent = '¡Te llega una receta!';
+      document.getElementById('subtitle').textContent = 'Alguien quiere compartir una receta contigo desde Mi Casa 🏠';
       var enc = encodeURIComponent(data);
       document.getElementById('openBtn').href =
         'intent://recipe?data=' + enc +
+        '#Intent;scheme=micasa;package=com.example.mi_casa;end';
+    } else if (join) {
+      var houseName = name ? decodeURIComponent(name) : 'Hogar compartido';
+      document.getElementById('ico').textContent = '🏠';
+      document.getElementById('title').textContent = 'Invitación al hogar';
+      document.getElementById('subtitle').textContent = 'Te invitan a unirte a “' + houseName + '” en Mi Casa';
+      document.getElementById('openBtn').href =
+        'intent://join?id=' + encodeURIComponent(join) +
+        '&name=' + encodeURIComponent(houseName) +
         '#Intent;scheme=micasa;package=com.example.mi_casa;end';
     } else {
       document.getElementById('openBtn').style.display = 'none';
